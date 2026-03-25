@@ -1,0 +1,38 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { SudokuProvider } from "./context/SudokuContext.jsx";
+import Navbar from "./components/Navbar.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import GamesPage from "./pages/GamesPage.jsx";
+import EasyPage from "./pages/EasyPage.jsx";
+import NormalPage from "./pages/NormalPage.jsx";
+import RulesPage from "./pages/RulesPage.jsx";
+import ScoresPage from "./pages/ScoresPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import "./App.css";
+
+function App() {
+  return (
+    <SudokuProvider>
+      <Router>
+        <div className="app">
+          <Navbar />
+          <main className="page">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/games" element={<GamesPage />} />
+              <Route path="/games/easy" element={<EasyPage />} />
+              <Route path="/games/normal" element={<NormalPage />} />
+              <Route path="/rules" element={<RulesPage />} />
+              <Route path="/scores" element={<ScoresPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+            </Routes>
+          </main>
+        </div>
+      </Router>
+    </SudokuProvider>
+  );
+}
+
+export default App;
